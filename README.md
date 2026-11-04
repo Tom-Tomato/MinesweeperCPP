@@ -5,13 +5,21 @@ Programmers: Paul, Johannes, Thomas
 
 
 Odnerstruktur:
-.vscode      //steht in oberster Ordnerhierachie, sodass alle gleich kompilieren etc.
+- .vscode      //steht in oberster Ordnerhierachie, sodass alle gleich kompilieren etc.
 
-Doku         //kommt alles an Word dateien, dokumentation, grafiken...
+- Doku         //kommt alles an Word dateien, dokumentation, grafiken...
 
-Programm     //Hier wird gecoded mit jeweiligen Workspaces
+- Programm     //Hier wird gecoded mit jeweiligen Workspaces
     -algorithm
     -interface
     -board
 
-Read.me      //bitte weiter lesen
+- Read.me      
+
+
+
+
+
+
+To Dos @all:
+
