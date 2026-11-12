@@ -370,7 +370,26 @@ OBJ_DIR = obj
 # Define all object files from source files
 SRC = $(call rwildcard, *.c, *.h)
 #OBJS = $(SRC:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
-OBJS ?= main.c
+
+
+#'''''''''''''''''''''''''''''''''''''Thomas Edit''''''''''''''''''''''
+# OBJS ?= main.c                    #Auskommentiert
+
+#Eingefügt:
+
+# TARGET: full (Gesamtprogramm) oder Modulname (data, event_handling, ui)
+TARGET ?= full
+
+ifeq ($(TARGET),full)
+    OBJS = $(wildcard src/*.cpp src/*/*.cpp)
+else ifeq ($(TARGET),data)
+    OBJS = $(wildcard tests/data/*.cpp src/data/*.cpp src/common/*.cpp)
+else
+    # ui, event_handling: Modul + data + common
+    OBJS = $(wildcard tests/$(TARGET)/*.cpp src/$(TARGET)/*.cpp src/data/*.cpp src/common/*.cpp)
+endif
+
+#'''''''''''''''''''''''''''''''''''''Ende Edit'''''''''''''''''''''''''''''''''''''''''''
 
 # For Android platform we call a custom Makefile.Android
 ifeq ($(PLATFORM),PLATFORM_ANDROID)
@@ -387,6 +406,7 @@ all:
 	$(MAKE) $(MAKEFILE_PARAMS)
 
 # Project target defined by PROJECT_NAME
+.PHONY: $(PROJECT_NAME)                             #edit Thomas:
 $(PROJECT_NAME): $(OBJS)
 	$(CC) -o $(PROJECT_NAME)$(EXT) $(OBJS) $(CFLAGS) $(INCLUDE_PATHS) $(LDFLAGS) $(LDLIBS) -D$(PLATFORM)
 

@@ -1,6 +1,6 @@
 #include <raylib.h>
-#include "UI.h"
-#include "values.h"
+#include "ui/ui.h"
+
 
 int main(){
 
@@ -9,8 +9,8 @@ int main(){
 
     //Fenster Öffnen mit Namen "Minesweeper" (größex, größey, name)
     InitWindow(windowx, windowy, "Minesweeper");
-    //FPS setzen auf 60 Frames per Second
-    SetTargetFPS(60);
+    //FPS setzen auf 30 Frames per Second
+    SetTargetFPS(30);
 
 
     //Game Loop startet hier:
@@ -18,23 +18,16 @@ int main(){
         {
             //1. Event Handling
 
-            //2. Updating Position
-
-            
-
-           // IsMouseButtonDown(0)      Linksklick
-           // IsMouseButtonDown(1)      Rechtsklick
 
 
-            //3. Drawing
+            //2. Data
+
+
+            //3. ui
             BeginDrawing();
 
-
-            ui_init_background(20, 20);
-            
-            
-            
-            
+            //Spielfeld erstellen, Grundstruktur aufsetzen
+            ui_init_background(20, 20); 
             
             
             EndDrawing();

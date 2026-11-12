@@ -1,5 +1,5 @@
 #include <raylib.h>
-#include "values.h"
+
 
 //Wichtige Koordinaten:
     //Window größen
