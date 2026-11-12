@@ -1,22 +1,10 @@
 #include <raylib.h>
+#include "UI.h"
+#include "values.h"
 
 int main(){
 
-    //Window größen
-    const int windowx = 1200;
-    const int windowy = 800;
-
-    //Mitte des Fensters
-    int middlex = windowx/2;
-    int middley = windowy/2;
-
-
-    //Ball
-    int ballx = middlex;
-    int bally = middley;
-
-    //FARBEN
-    Color color_background = {0, 0, 50, 255};
+    
 
 
     //Fenster Öffnen mit Namen "Minesweeper" (größex, größey, name)
@@ -32,16 +20,21 @@ int main(){
 
             //2. Updating Position
 
-            ballx += 3;
+            
+
+           // IsMouseButtonDown(0)      Linksklick
+           // IsMouseButtonDown(1)      Rechtsklick
 
 
             //3. Drawing
             BeginDrawing();
-            ClearBackground(color_background); //Initialisiert nächsten Frame neu
-            DrawCircle(ballx, bally, 20, WHITE);
-            
-            
 
+
+            ui_init_background(20, 20);
+            
+            
+            
+            
             
             
             EndDrawing();
