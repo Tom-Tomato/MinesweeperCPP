@@ -7,10 +7,22 @@
             "description": "Was soll gebaut werden?",
             "default": "full",
             "options": [
-                { "label": "Gesamtprogramm",       "value": "full" },
-                { "label": "Test: data",           "value": "data" },
-                { "label": "Test: event_handling", "value": "event_handling" },
-                { "label": "Test: ui",             "value": "ui" }
+                {
+                    "label": "Gesamtprogramm",
+                    "value": "full"
+                },
+                {
+                    "label": "Test: data",
+                    "value": "data"
+                },
+                {
+                    "label": "Test: event_handling",
+                    "value": "event_handling"
+                },
+                {
+                    "label": "Test: ui",
+                    "value": "ui"
+                }
             ]
         }
     ],
@@ -53,7 +65,7 @@
             },
             "group": {
                 "kind": "build",
-                "isDefault": true
+                "isDefault": false
             },
             "problemMatcher": [
                 "$gcc"
@@ -98,6 +110,29 @@
             "problemMatcher": [
                 "$gcc"
             ]
+        },
+        {
+            "type": "cppbuild",
+            "label": "C/C++: gcc.exe Aktive Datei kompilieren",
+            "command": "C:/raylib/w64devkit/bin/gcc.exe",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-g",
+                "${file}",
+                "-o",
+                "${fileDirname}\\${fileBasenameNoExtension}.exe"
+            ],
+            "options": {
+                "cwd": "C:/raylib/w64devkit/bin"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Vom Debugger generierte Aufgabe."
         }
     ]
 }
