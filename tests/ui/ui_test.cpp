@@ -51,7 +51,7 @@ int main(){
             
 
 
-            ui_reveal_(fieldsx, fieldsy, 1, 7);
+            ui_reveal_(fieldsx, fieldsy, 0, 0);
 
 
 

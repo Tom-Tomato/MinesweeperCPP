@@ -1,5 +1,6 @@
 #include <raylib.h>
 #include "ui/ui.h"
+#include <iostream>
 
 
 int main(){
@@ -13,21 +14,24 @@ int main(){
     SetTargetFPS(30);
 
 
+   
+
     //Game Loop startet hier:
     while(WindowShouldClose() == false)             //checkt ob X oder [esc] gedrückt wird
         {
-            //1. Event Handling
+            //1. Event Handling (Johannes)
 
+            std::cout <<"Hallo Welt";
 
-
-            //2. Data
+            //2. Data (Paul)
 
 
             //3. ui
             BeginDrawing();
 
             //Spielfeld erstellen, Grundstruktur aufsetzen
-            ui_init_background(20, 20); 
+            
+            //ui_init_background(20, 20); 
             
             
             EndDrawing();
