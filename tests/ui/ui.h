@@ -3,7 +3,7 @@
 
 //Wichtige Koordinaten:
     //Window größen
-    int windowx = 800;
+    int windowx = 1200;
     int windowy = windowx*2/3;
 
     //Mitte des Fensters
