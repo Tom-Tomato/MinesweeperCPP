@@ -1,4 +1,4 @@
 
 //Standardgröße des Spielfelds
-int fieldsx = 20;
+int fieldsx = 10;
 int fieldsy = 10;

@@ -6,20 +6,24 @@
 
 int main(){
 
-    
-
-
     //Fenster Öffnen mit Namen "Minesweeper" (größex, größey, name)
     InitWindow(windowx, windowy, "Minesweeper");
-    //FPS setzen auf 30 Frames per Second
-    SetTargetFPS(30);
+    //FPS setzen auf 60 Frames per Second
+    SetTargetFPS(3);
 
     //initalisiert mauszeiger koordinaten:
 
-    int mousex = 0;
-    int mousey = 0;
-    
+    int mx = 0;
+    int my = 0;
+    int m_on_board = 0;
 
+    //UI vor dem ersten Move
+    BeginDrawing();
+            //Spielfeld erstellen, Grundstruktur aufsetzen
+            ui_init_background(fieldsx, fieldsy); 
+
+            
+    EndDrawing();
 
 
     //Game Loop startet hier:
@@ -27,15 +31,29 @@ int main(){
         {
             //1. Event Handling
 
-            mousex = GetMouseX();
-            mousey = GetMouseY();
+            mx = GetMouseX();
+            my = GetMouseY();
+
+            if (mx > ltcx && mx < (ltcx+boardsizex) && my > ltcy && my < (ltcy + boardsizey)) {
+                m_on_board = 1;
+                std::cout<<"on board\n";
+            }
+            else {
+                
+                m_on_board = 0;
+                std::cout<<"off board\n";
+            }
+
 
             int selectedx, selectedy;
             
-            if (IsKeyPressed(MOUSE_BUTTON_LEFT)){
-                selectedx = mousex;
-                selectedy = mousey;
-            }
+                //Berechne Kästchen x/y
+                if(m_on_board>0){
+                    selectedx = (mx-ltcx)/(boardsizex/fieldsx);
+                    selectedy = (my-ltcy)/(boardsizey/fieldsy);
+                    std::cout<<"("<<selectedx<<"/"<<selectedy<<")\n";
+                }
+            
                 
             //2. Data
 
@@ -44,15 +62,15 @@ int main(){
             //int x = ltcx + (boardsizex/fieldsx)*;
 
 
-            //3. ui
+            //3. ui 
             BeginDrawing();
-            //Spielfeld erstellen, Grundstruktur aufsetzen
-            ui_init_background(fieldsx, fieldsy); 
+            // //Spielfeld erstellen, Grundstruktur aufsetzen
+            // ui_init_background(fieldsx, fieldsy); 
             
-
-
-            ui_reveal_(fieldsx, fieldsy, 0, 0);
-
+            
+            if(m_on_board && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
+            ui_reveal_(fieldsx, fieldsy, selectedx, selectedy);
+            }
 
 
             EndDrawing();

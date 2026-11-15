@@ -10,7 +10,7 @@
     int middlex = windowx/2;
     int middley = windowy/2;
 
-    //Größe der Spielfläche
+    //Größe der Spielfläche Quadratisch
     int boardsizex = windowy*3/4;
     int boardsizey = windowy*3/4;
 
@@ -24,12 +24,17 @@
     Color color_background = {0, 18, 25, 255};
     //Linien des Spielfelds
     Color color_lines = color_background;
-    //{233, 216, 166, 255};
+    //{233, 216, 166, 255}; //das wäre beige
 
     Color color_unrevealed = {0, 95, 115, 255};
     Color color_revealedbg = {10, 147, 150, 255};
     Color color_revealed = {148, 210, 189, 255};
     
+
+
+
+
+
 
 
 //UI Grundgerüst:
@@ -38,27 +43,33 @@
     void ui_init_background(int genfieldsx, int genfieldsy){
 
         //Zeichne Spielfeld Hintergrund, worauf später die Felder angeordnet sind
-        Rectangle rec_board_bg = {static_cast<float>(ltcx), static_cast<float>(ltcy), static_cast<float>(boardsizex), static_cast<float>(boardsizey)};
+        Rectangle rec_board_bg = 
+        {
+            static_cast<float>(ltcx),
+            static_cast<float>(ltcy), 
+            static_cast<float>(boardsizex), 
+            static_cast<float>(boardsizey)
+        };
         
-        DrawRectangleRec(rec_board_bg, color_background);
+        //DrawRectangleRec(rec_board_bg, color_background);
 
 
         int ui_fieldsizex = boardsizex/genfieldsx;
         int ui_fieldsizey = boardsizey/genfieldsy;
 
-        //Zeichnet Linien horizontal, so viele wie y werte
-        for(int i = 0; i<=genfieldsy; i++)
-        {
-            //Zeichnen von links nach rechts des spielfeldes, nach jeder iteration um fieldsizey nach unten verschoben
-            DrawLine(ltcx, ltcy+i*ui_fieldsizey, ltcx+boardsizex,ltcy + i*ui_fieldsizey,color_lines);
-        }
+        // //Zeichnet Linien horizontal, so viele wie y werte
+        // for(int i = 0; i<=genfieldsy; i++)
+        // {
+        //     //Zeichnen von links nach rechts des spielfeldes, nach jeder iteration um fieldsizey nach unten verschoben
+        //     DrawLine(ltcx, ltcy+i*ui_fieldsizey, ltcx+boardsizex,ltcy + i*ui_fieldsizey,color_lines);
+        // }
 
-        //Zeichnet Linien vertikal, so viele wie x werte
-        for(int i = 0; i<=genfieldsx; i++)
-        {
-            //Zeichnen von oben nach unten des spielfeldes, nach jeder iteration um fieldsizex nach rechts verschoben
-            DrawLine(ltcx + i*ui_fieldsizex, ltcy, ltcx + i*ui_fieldsizex,ltcy+boardsizey,color_lines);
-        }
+        // //Zeichnet Linien vertikal, so viele wie x werte
+        // for(int i = 0; i<=genfieldsx; i++)
+        // {
+        //     //Zeichnen von oben nach unten des spielfeldes, nach jeder iteration um fieldsizex nach rechts verschoben
+        //     DrawLine(ltcx + i*ui_fieldsizex, ltcy, ltcx + i*ui_fieldsizex,ltcy+boardsizey,color_lines);
+        // }
 
 
         //Rectangle Array erstellen und mit koordinaten bestücken
@@ -125,7 +136,10 @@
         DrawRectangleRec(rec_reveal, color_revealed);
     }
             
-            
-            
-            
+        
+    //Zeichnen aller Felder zur statischen Anzeige im Programm
+    void reveal_open_fields(){
+
+    }
+    
 
