@@ -1,0 +1,41 @@
+
+Variablen in der Main für Übergabe von spielrelevanten Daten
+
+Übergaben von Feldern mit
+    int x, y
+
+    int mark
+    int reveal
+
+    int x
+    int y
+
+    Koordinaten:
+    oben links (0/0)
+    ----------------x----------------
+    |
+    |
+    |
+    y
+    |
+    |
+    |
+    |
+    |
+
+    
+    class Feld
+
+        int flag
+        int mine
+        int count
+        int opened // mit 0 1 2 als zustandswerte
+
+    
+
+
+    
+
+
+
+
