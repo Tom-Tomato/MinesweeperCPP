@@ -18,12 +18,7 @@ int main(){
     int m_on_board = 0;
 
     //UI vor dem ersten Move
-    BeginDrawing();
-            //Spielfeld erstellen, Grundstruktur aufsetzen
-            ui_init_background(fieldsx, fieldsy); 
-
-            
-    EndDrawing();
+    
 
 
     //Game Loop startet hier:
@@ -66,11 +61,18 @@ int main(){
             BeginDrawing();
             // //Spielfeld erstellen, Grundstruktur aufsetzen
             // ui_init_background(fieldsx, fieldsy); 
+
             
+            //Spielfeld erstellen, Grundstruktur aufsetzen
+            ui_init_background(fieldsx, fieldsy); 
+
             
             if(m_on_board && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
             ui_reveal_(fieldsx, fieldsy, selectedx, selectedy);
             }
+
+            
+            
 
 
             EndDrawing();

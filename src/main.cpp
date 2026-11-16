@@ -19,11 +19,11 @@ int main(){
     //Game Loop startet hier:
     while(WindowShouldClose() == false)             //checkt ob X oder [esc] gedrückt wird
         {
-            //1. Event Handling (Johannes)
+            //1. Event Handling (Johannes) // USER INPUT, verarbeitung von Events z.B. Bombe gedrückt, Spiel gewonnen etc., erstes Feld aufgedeckt
 
             std::cout <<"Hallo Welt";
 
-            //2. Data (Paul)
+            //2. Data (Paul) //ÄNDERN der Daten von Variablen
 
 
             //3. ui
