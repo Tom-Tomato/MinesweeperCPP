@@ -30,6 +30,7 @@ Variablen in der Main für Übergabe von spielrelevanten Daten
         int mine
         int count
         int opened // mit 0 1 2 als zustandswerte
+        
 
     
 
