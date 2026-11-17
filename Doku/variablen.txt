@@ -24,12 +24,26 @@ Variablen in der Main für Übergabe von spielrelevanten Daten
     |
 
     
-    class Feld
-
+    class field
+      private:
+        int x 
+        int y
         int flag
         int mine
         int count
         int opened // mit 0 1 2 als zustandswerte
+      public:
+        void placeMines
+        void neighbourMines
+        void gameIsOver
+        void GameWon;
+        void GAmeLost
+
+
+
+
+
+    class GamesState    
         
 
     
