@@ -52,7 +52,10 @@ int main(){
                 
             //2. Data
 
+            int x [fieldsx] = {};
+            int y [fieldsx] = {};
             
+
             //koordinaten berechnen (unfollständig) cursor offset von mitte berechnen und auf felder beziehen.
             //int x = ltcx + (boardsizex/fieldsx)*;
 
@@ -73,7 +76,7 @@ int main(){
 
             
             
-
+            //reveal_open_fields(x, y);
 
             EndDrawing();
 

@@ -1,5 +1,5 @@
 #include <raylib.h>
-
+#include <iostream>
 
 //Wichtige Koordinaten:
     //Window größen
@@ -138,8 +138,12 @@
             
         
     //Zeichnen aller Felder zur statischen Anzeige im Programm
-    void reveal_open_fields(){
-
+    void reveal_open_fields(int*x_value, int*y_value){
+        for(int i = 0; i < fieldsx; i++){
+            for (int j = 0; j < fieldsy; j++){
+                //wert von x_value und y_value abrufen und dementsprechend zeichnen
+            }
+        }
     }
     
 
