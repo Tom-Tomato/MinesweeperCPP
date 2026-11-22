@@ -7,9 +7,6 @@ Variablen in der Main für Übergabe von spielrelevanten Daten
     int mark
     int reveal
 
-    int x
-    int y
-
     Koordinaten:
     oben links (0/0)
     ----------------x----------------
@@ -35,9 +32,9 @@ Variablen in der Main für Übergabe von spielrelevanten Daten
       public:
         void placeMines
         void neighbourMines
-        void gameIsOver
-        void GameWon;
-        void GAmeLost
+        //void gameIsOver
+        //void GameWon;
+        //void GAmeLost
 
 
 

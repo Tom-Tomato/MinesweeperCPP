@@ -115,6 +115,8 @@
     }
 
 
+    //Deckt felder auf
+
     void ui_reveal_(int countallfields_x, int countallfields_y, int x, int y){
         //Berechnet position der übergebenen koordinaten
         float fieldsizex = boardsizex/countallfields_x *1.0;
@@ -137,13 +139,18 @@
     }
             
         
-    //Zeichnen aller Felder zur statischen Anzeige im Programm
-    void reveal_open_fields(int*x_value, int*y_value){
-        for(int i = 0; i < fieldsx; i++){
-            for (int j = 0; j < fieldsy; j++){
-                //wert von x_value und y_value abrufen und dementsprechend zeichnen
-            }
-        }
-    }
+    // //Zeichnen aller Felder zur statischen Anzeige im Programm
+    // void reveal_open_fields(int array[], int countfieldsx, int countfieldsy){
+    //     for(int i = 0; i < countfieldsx; i++){
+    //         for (int j = 0; j < countfieldsy; j++){
+    //             //wert von x_value und y_value abrufen und dementsprechend zeichnen
+    //             if (array[i+j*countfieldsy])
+    //             {
+    //                 ui_reveal_(countfieldsx, countfieldsy, i, j);
+    //             }
+                
+    //         }
+    //     }
+    // }
     
 

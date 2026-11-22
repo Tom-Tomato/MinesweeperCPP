@@ -51,9 +51,8 @@ int main(){
             
                 
             //2. Data
-
-            int x [fieldsx] = {};
-            int y [fieldsx] = {};
+            
+           
             
 
             //koordinaten berechnen (unfollständig) cursor offset von mitte berechnen und auf felder beziehen.
@@ -71,12 +70,18 @@ int main(){
 
             
             if(m_on_board && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
+
+
             ui_reveal_(fieldsx, fieldsy, selectedx, selectedy);
             }
 
             
             
-            //reveal_open_fields(x, y);
+            
+            
+            //funktioniert noch nicht :(
+            //reveal_open_fields(x, fieldsx, fieldsy);
+
 
             EndDrawing();
 
