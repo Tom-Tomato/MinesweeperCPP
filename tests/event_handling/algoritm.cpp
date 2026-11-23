@@ -4,8 +4,9 @@
 
 
 //Minenverteilung
-void field::placeMines(){
-
+void field::placeMines()
+{
+    
 }
 
 
