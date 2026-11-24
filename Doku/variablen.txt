@@ -40,8 +40,12 @@ Variablen in der Main für Übergabe von spielrelevanten Daten
 
 
 
-    class GamesState    
-        
+    class GamesState  
+
+    bool ready
+    bool playing
+    bool lost  
+    bool won 
 
     
 

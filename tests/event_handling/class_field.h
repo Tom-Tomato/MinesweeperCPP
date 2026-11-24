@@ -16,4 +16,5 @@ class field
     bool gameIsOver();
     void gameWon();
     void gameLost();
+    bool inBounds(int x, int y);
 };
