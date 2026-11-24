@@ -9,7 +9,7 @@ int main(){
     //Fenster Öffnen mit Namen "Minesweeper" (größex, größey, name)
     InitWindow(windowx, windowy, "Minesweeper");
     //FPS setzen auf 60 Frames per Second
-    SetTargetFPS(3);
+    SetTargetFPS(30);
 
     //initalisiert mauszeiger koordinaten:
 
@@ -19,6 +19,7 @@ int main(){
 
     //UI vor dem ersten Move
     
+    
 
 
     //Game Loop startet hier:
@@ -26,62 +27,63 @@ int main(){
         {
             //1. Event Handling
 
+            //Mauskoordinaten einholen
             mx = GetMouseX();
             my = GetMouseY();
-
+            //Prüfe ob Maus im Spielfeld ist
             if (mx > ltcx && mx < (ltcx+boardsizex) && my > ltcy && my < (ltcy + boardsizey)) {
                 m_on_board = 1;
                 std::cout<<"on board\n";
             }
+            //Maus ist außerhalb:
             else {
-                
                 m_on_board = 0;
                 std::cout<<"off board\n";
             }
 
-
-            int selectedx, selectedy;
-            
+            //aktuelles Feld bestimmen
+            int mcurrentx, mcurrenty;
                 //Berechne Kästchen x/y
                 if(m_on_board>0){
-                    selectedx = (mx-ltcx)/(boardsizex/fieldsx);
-                    selectedy = (my-ltcy)/(boardsizey/fieldsy);
-                    std::cout<<"("<<selectedx<<"/"<<selectedy<<")\n";
+                    mcurrentx = (mx-ltcx)/(boardsizex/fieldsx);
+                    mcurrenty = (my-ltcy)/(boardsizey/fieldsy);
+                    std::cout<<"("<<mcurrentx<<"/"<<mcurrenty<<")\n";
                 }
             
                 
             //2. Data
             
-           
             
 
-            //koordinaten berechnen (unfollständig) cursor offset von mitte berechnen und auf felder beziehen.
-            //int x = ltcx + (boardsizex/fieldsx)*;
 
 
-            //3. ui 
+            //3. ui
             BeginDrawing();
-            // //Spielfeld erstellen, Grundstruktur aufsetzen
-            // ui_init_background(fieldsx, fieldsy); 
 
-            
-            //Spielfeld erstellen, Grundstruktur aufsetzen
-            ui_init_background(fieldsx, fieldsy); 
+            //Grundstruktur
+                // Spielfeld erstellen            
+                ui_init_background(fieldsx, fieldsy);
+                std::cout << "INIT BACKGROUND\n";
+                ui_dialog(10);
+                
 
-            
+
+            //
+
+            //Highlighted das Feld, auf welches gerade mit der Maus gezeigt wird:
+            if(m_on_board)ui_highlight_pointed_field(fieldsx, fieldsy, mcurrentx, mcurrenty);
+
+            //Feld aufdecken
             if(m_on_board && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
-
-
-            ui_reveal_(fieldsx, fieldsy, selectedx, selectedy);
+                ui_reveal(fieldsx, fieldsy, mcurrentx, mcurrenty);
             }
 
-            
-            
-            
-            
-            //funktioniert noch nicht :(
-            //reveal_open_fields(x, fieldsx, fieldsy);
-
+            //Flagge
+                
+            if(m_on_board && IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)){
+                ui_flag(fieldsx, fieldsy, mcurrentx, mcurrenty);
+            }
+        
 
             EndDrawing();
 
