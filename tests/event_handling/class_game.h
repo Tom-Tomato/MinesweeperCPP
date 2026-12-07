@@ -2,7 +2,7 @@
 #include "class_status.h"
 #include <raylib.h>
 #include <iostream>
-
+#pragma once
 class cGame
 {
     private:
