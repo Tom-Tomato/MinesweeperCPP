@@ -5,7 +5,7 @@
 #include <queue>
 #include <cstdlib>
 #include <random>
-#include "class_game.h"
+#include "class_game.h" 
 using namespace std;
 
 
@@ -18,9 +18,9 @@ cGame::cGame()
 
     newGame();
 }
-void cGame::newGame()                   //neues Spiel Feld wird geleert
+void cGame::newGame()                   //neues Spiel Feld wird geleert und alle Variablen initialisiert
 {
-   board.newGame(Width, Height, Mines);
+   board.newGame(10, 10, 8);
    status.setReady();
    openedCount=0;
    flagCount=0;
@@ -28,14 +28,14 @@ void cGame::newGame()                   //neues Spiel Feld wird geleert
    exploded.y = -1;
 }
 
-void cGame::OpenNeighbours(skoord p)        //Wenn keine anliegenden Minen breite sich aufgedeckter Bereich suf nachbarn aus
+void cGame::OpenNeighbours(skoord p)        //Wenn keine anliegenden Minen breite sich aufgedeckter Bereich auf nachbarn aus
 {
      
     if (board.getCell(p).getState() != 0) {return;} 
 
     board.setOpenCell(p);
     openedCount++;
-    if (board.getCell(p).getNumNeighbours() > 0) {return;}   //aufdecken wird bei Zahl <0 beendet
+    if (board.getCell(p).getNumNeighbours() > 0) {return;}   //aufdecken wird bei Zahl >0 beendet
     for (skoord q : board.getNeighboursPos(p)) 
     {
         OpenNeighbours(q);
@@ -45,11 +45,14 @@ void cGame::OpenNeighbours(skoord p)        //Wenn keine anliegenden Minen breit
 void cGame::openAllMines()                                 //Öffnet bei Niederlage alle übrigen Minen
 {
     skoord p;
-    for (p.y = 0; p.y < board.getYsize(); p.y++){
-        for (p.x = 0; p.x < board.getXsize(); p.x++){
+    for (p.y = 0; p.y < board.getYsize(); p.y++)
+    {
+        for (p.x = 0; p.x < board.getXsize(); p.x++)
+        {
             if (board.getCell(p).getIsMine() && board.getCell(p).getState() == 0)
             {
-                board.setOpenCell(p);}
+                board.setOpenCell(p);
+            }
 }
 }
 }
@@ -57,9 +60,12 @@ void cGame::openAllMines()                                 //Öffnet bei Niederl
 void cGame::flagAllMines()                             // Alle übrigen Minen werden bei Sieg geflaggt
 {
     skoord p;
-     for (p.y = 0; p.y < board.getYsize(); p.y++){
-        for (p.x = 0; p.x < board.getXsize(); p.x++){
-            if (board.getCell(p).getIsMine() && board.getCell(p).getState() == 0) {
+     for (p.y = 0; p.y < board.getYsize(); p.y++)
+     {
+        for (p.x = 0; p.x < board.getXsize(); p.x++)
+        {
+            if (board.getCell(p).getIsMine() && board.getCell(p).getState() == 0) 
+            {
                 board.toggleFlagCell(p);
                 flagCount++;
             }

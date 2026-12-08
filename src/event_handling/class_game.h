@@ -15,9 +15,8 @@ class cGame
     void OpenNeighbours(skoord p); //öffnet Nachbarfelder bei null Nachbar MInen
 
     public:
-    int Width=10; //Breite Feld
-    int Height=10; //Höhe Feld
-    int Mines=8;  //Anzahl Minen die verteilt werden
+   
+    int Mines=10;  //Anzahl Minen die verteilt werden
     cGame();      //Konstuktor Spiel
 
     void newGame();  //erstellt ein neues leeres Spielfeld
