@@ -196,11 +196,11 @@
             break;
         }
         //Text Maße bestimmen:
-        Vector2 text_size = MeasureTextEx(font_default, text, fieldsizey, 0);
+        // Vector2 text_size = MeasureTextEx(font_default, text, fieldsizey, 0);
         
         //mitte des feldes berechnen und in 2Dvector speichern
-        int text_x = (rec_reveal.x + fieldsizex/offset_divider);
-        int text_y = (rec_reveal.y);
+        float text_x = (rec_reveal.x + fieldsizex/offset_divider);
+        float text_y = (rec_reveal.y);
         Vector2 text_position_middle = {text_x, text_y};
 
 

@@ -27,6 +27,10 @@ int main(){
         {
             //1. Event Handling
 
+
+
+
+
             //Mauskoordinaten einholen
             mx = GetMouseX();
             my = GetMouseY();
@@ -57,6 +61,7 @@ int main(){
 
 
 
+
             //3. ui
             BeginDrawing();
 
@@ -74,7 +79,7 @@ int main(){
             if(m_on_board)ui_highlight_pointed_field(fieldsx, fieldsy, mcurrentx, mcurrenty);
 
             //Feld aufdecken
-            if(m_on_board && !IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
+            if(m_on_board && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
                 ui_reveal(fieldsx, fieldsy, mcurrentx, mcurrenty, 2);
             }
 
