@@ -8,7 +8,7 @@ int main(){
 
     //Fenster Öffnen mit Namen "Minesweeper" (größex, größey, name)
     InitWindow(windowx, windowy, "Minesweeper");
-    //FPS setzen auf 60 Frames per Second
+    //FPS setzen auf 30 Frames per Second
     SetTargetFPS(30);
 
     //initalisiert mauszeiger koordinaten:
@@ -74,8 +74,8 @@ int main(){
             if(m_on_board)ui_highlight_pointed_field(fieldsx, fieldsy, mcurrentx, mcurrenty);
 
             //Feld aufdecken
-            if(m_on_board && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
-                ui_reveal(fieldsx, fieldsy, mcurrentx, mcurrenty);
+            if(m_on_board && !IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
+                ui_reveal(fieldsx, fieldsy, mcurrentx, mcurrenty, 2);
             }
 
             //Flagge

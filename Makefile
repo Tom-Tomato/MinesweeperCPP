@@ -384,9 +384,11 @@ ifeq ($(TARGET),full)
     OBJS = $(wildcard src/*.cpp src/*/*.cpp)
 else ifeq ($(TARGET),data)
     OBJS = $(wildcard tests/data/*.cpp src/data/*.cpp src/common/*.cpp)
-else
-    # ui, event_handling: Modul + data + common
-    OBJS = $(wildcard tests/$(TARGET)/*.cpp src/$(TARGET)/*.cpp src/data/*.cpp src/common/*.cpp)
+else ifeq ($(TARGET),ui)
+    # nur UI + common, ohne data
+    OBJS = $(wildcard tests/ui/*.cpp src/ui/*.cpp src/common/*.cpp)
+else ifeq ($(TARGET),event_handling)
+    OBJS = $(wildcard tests/event_handling/*.cpp src/event_handling/*.cpp src/data/*.cpp src/common/*.cpp)
 endif
 
 #'''''''''''''''''''''''''''''''''''''Ende Edit'''''''''''''''''''''''''''''''''''''''''''
