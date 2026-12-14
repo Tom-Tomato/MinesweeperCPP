@@ -7,7 +7,13 @@
 class cStatus
 {
     private:
-    void set(bool ready, bool playing, bool won, bool lost);
+    void set(bool r, bool p, bool w, bool l)
+    {
+        ready=r;
+        playing=p;
+        won=w;
+        lost=l;
+    };
     
     
     public:
@@ -15,7 +21,7 @@ class cStatus
     bool playing = false;
     bool won = false;
     bool lost = false;
-    bool isOver() 
+    bool isOver() const
     {
         return(won||lost);
     }

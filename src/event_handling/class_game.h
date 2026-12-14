@@ -16,7 +16,7 @@ class cGame
 
     public:
    
-    int Mines=10;  //Anzahl Minen die verteilt werden
+    int Mines=14;  //Anzahl Minen die verteilt werden
     cGame();      //Konstuktor Spiel
 
     void newGame();  //erstellt ein neues leeres Spielfeld
@@ -26,5 +26,6 @@ class cGame
     cStatus& get_Status(){return status;} //ZUgriff auf KLasse Game State
     int getMinesLeft(){return Mines-flagCount;} //Zählt Anzahl übriger Minen
     skoord exploded; //Merkt sich Mine welche explodiert ist
+    skoord getExploded() const { return exploded; }
 
 };

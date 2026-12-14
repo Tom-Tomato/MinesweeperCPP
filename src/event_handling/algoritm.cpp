@@ -20,7 +20,7 @@ cGame::cGame()
 }
 void cGame::newGame()                   //neues Spiel Feld wird geleert und alle Variablen initialisiert
 {
-   board.newGame(10, 10, 8);
+   board.newGame(10, 10, 14);
    status.setReady();
    openedCount=0;
    flagCount=0;
