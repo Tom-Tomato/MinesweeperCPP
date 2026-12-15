@@ -215,25 +215,38 @@
 
         //Überschrift
             DrawText("Minesweeper", ltcx+60, ltcy - (ltcy - 15), ltcy-30, WHITE);
+
+            DrawRectangle(20, 20, 200, 20, color_background);
             DrawText(TextFormat("Mines Left: %02i", mines_left), 20 ,20 ,20,WHITE);
             
     }
 
 //Flagge setzen
 
-    void ui_flag(int countallfields_x, int countallfields_y, int x, int y){
+    void ui_flag(int countallfields_x, int countallfields_y, int x, int y, Texture2D texture_flag){
         //Berechnet position der übergebenen koordinaten
         float fieldsizex = boardsizex/countallfields_x *1.0;
         float fieldsizey = boardsizey/countallfields_y *1.0;
 
-        Image schwammal = LoadImage("src/common/media/schwammal.png");
-        ImageResizeNN(&schwammal, fieldsizex, fieldsizey);
-        Texture2D schwammal_texture = LoadTextureFromImage(schwammal);
-        DrawTexture(schwammal_texture, ltcx + x*fieldsizex, ltcy + y*fieldsizey, WHITE);
+        
+        DrawTexture(texture_flag, ltcx + x*fieldsizex, ltcy + y*fieldsizey, WHITE);
 
-        //Memory freigeben
-        UnloadImage(schwammal);
+
     }
 
     
+
+//Ende Anzeigen
+
+    void ui_end_dialog(int state){
+        if(state == 1){
+            DrawRectangle(ltcx, ltcy, 200, 50, GREEN);
+            DrawText("Gewonnen", ltcx+10, ltcy+10, 30, BLACK);            
+        }
+        if(state == 0){
+            DrawRectangle(ltcx, ltcy, 200, 50, RED);
+            DrawText("Verloren", ltcx+10, ltcy+10, 30, BLACK);            
+        }
+    }
+
 

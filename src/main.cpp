@@ -2,15 +2,41 @@
 #include "ui/ui.h"
 #include "common/values.h"
 #include "event_handling/class_game.h"
+
+
 #include <iostream>
 
 
 int main(){
 
+
+
     //Fenster Öffnen mit Namen "Minesweeper" (größex, größey, name)
     InitWindow(windowx, windowy, "Minesweeper");
     //FPS setzen auf 30 Frames per Second
     SetTargetFPS(30);
+
+
+    InitAudioDevice();
+    Sound loose = LoadSound("src/common/media/lose_sound.wav");
+    Sound win = LoadSound("src/common/media/win_sound.wav");
+    Music bg = LoadMusicStream("src/common/media/bg_sound.wav");
+    
+
+    //Texturen Laden:
+    Image schwammal = LoadImage("src/common/media/schwammal.png");
+        ImageResizeNN(&schwammal, boardsizex/fieldsx *1.0, boardsizey/fieldsy *1.0);
+        Texture2D schwammal_texture = LoadTextureFromImage(schwammal);
+
+
+    Image mine = LoadImage("src/common/media/mine.png");
+        ImageResizeNN(&mine, boardsizex/fieldsx *1.0, boardsizey/fieldsy *1.0);
+        Texture2D mine_texture = LoadTextureFromImage(mine);
+
+    //Memory freigeben
+        UnloadImage(schwammal);
+        UnloadImage(mine);
+
 
     //initalisiert mauszeiger koordinaten:
 
@@ -20,15 +46,19 @@ int main(){
 
     //UI vor dem ersten Move
     cGame game;
-    
 
-
+  PlayMusicStream(bg);
     //Game Loop startet hier:
     while(WindowShouldClose() == false)             //checkt ob X oder [esc] gedrückt wird
         {
             //1. Event Handling
             
+            //Starte Musik:
 
+    UpdateMusicStream(bg);
+  
+            
+            
 
 
 
@@ -68,9 +98,10 @@ int main(){
             if (m_on_board&&IsMouseButtonPressed(MOUSE_BUTTON_RIGHT))
             {
                 game.toogle_flag(field);
+                //PlaySound(win);
             }    
             //Startet neues Spiel
-            if (m_on_board&&IsKeyPressed(KEY_A))
+            if (IsKeyPressed(KEY_A))
             {
                 game.newGame();
             }  
@@ -85,8 +116,10 @@ int main(){
             //Grundstruktur
                 // Spielfeld erstellen            
                 ui_init_background(fieldsx, fieldsy);
-               std::cout << "INIT BACKGROUND\n";
-               ui_dialog(10);
+               //std::cout << "INIT BACKGROUND\n";
+               ui_dialog(
+                game.getMinesLeft() //anzahl minen
+               );
                 
 
 
@@ -95,24 +128,48 @@ int main(){
             //Highlighted das Feld, auf welches gerade mit der Maus gezeigt wird:
             if(m_on_board)ui_highlight_pointed_field(fieldsx, fieldsy, field.x,field.y);
 
-            //Feld aufdecken
-            if(m_on_board && IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
-            {
-                ui_reveal(fieldsx, fieldsy, field.x, field.y, 2);
-            }
+            cBoard ui_board = game.get_Board();
+            
 
-            //Flagge
-                
-            if(m_on_board && IsMouseButtonPressed(MOUSE_BUTTON_RIGHT))
-            {
-                ui_flag(fieldsx, fieldsy, field.x, field.y);
+            //Feld aufdecken
+            for(int i = 0; i<fieldsx; i++){
+                for(int k = 0; k<fieldsy; k++){
+
+                    skoord current_coordinate = {i, k};
+                    cCell current_cell = ui_board.getCell(current_coordinate);
+
+
+                    if(current_cell.getState() == 2)
+                    {
+                        ui_flag(fieldsx, fieldsy, i, k, schwammal_texture);
+                    }
+                    else if(current_cell.getState() == 1 && !current_cell.getIsMine())
+                    {
+                        ui_reveal(fieldsx, fieldsy, i, k, current_cell.getNumNeighbours());
+                    }
+                    else if(current_cell.getState() == 1 && current_cell.getIsMine())
+                    {
+                        ui_flag(fieldsx, fieldsy, i, k, mine_texture);
+                    }   
+                    
+
+                }
             }
         
 
 
             //Spielende anzeigen
-            if(game.get_Status().won) //Text ui
-            if(game.get_Status().lost) //Text ui
+            if(game.get_Status().won){
+                PlaySound(win);
+                ui_end_dialog(1);
+                
+            };
+
+            if(game.get_Status().lost){
+                
+                
+                ui_end_dialog(0);
+            }
 
 
             EndDrawing();
@@ -121,8 +178,13 @@ int main(){
         }
 
 
+    //Audio Entladen
+    UnloadSound(win);
+    UnloadSound(loose);
+    UnloadMusicStream(bg);
 
     //Fenster Schließen
+    CloseAudioDevice();
     CloseWindow();
     return 0;
 
