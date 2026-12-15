@@ -236,17 +236,30 @@
 
     
 
+// //Ende Anzeigen
+
+//     void ui_end_dialog(int state){
+//         if(state == 1){
+//             DrawRectangle(ltcx, ltcy, 200, 50, GREEN);
+//             DrawText("Gewonnen", ltcx+10, ltcy+10, 30, BLACK);            
+//         }
+//         if(state == 0){
+//             DrawRectangle(ltcx, ltcy, 200, 50, RED);
+//             DrawText("Verloren", ltcx+10, ltcy+10, 30, BLACK);            
+//         }
+//     }
+
 //Ende Anzeigen
-
     void ui_end_dialog(int state){
-        if(state == 1){
-            DrawRectangle(ltcx, ltcy, 200, 50, GREEN);
-            DrawText("Gewonnen", ltcx+10, ltcy+10, 30, BLACK);            
-        }
+        Color rect_bg = GREEN;
+        if(state == 0) rect_bg = RED;
+
+        DrawRectangle(middlex-200, middley-50, 400, 100, rect_bg);
         if(state == 0){
-            DrawRectangle(ltcx, ltcy, 200, 50, RED);
-            DrawText("Verloren", ltcx+10, ltcy+10, 30, BLACK);            
+            DrawText("Verloren", middlex-180, middley -40, 70 ,BLACK);
         }
+        else
+            DrawText("Gewonnen",  middlex-180, middley -40, 70 ,BLACK); 
+        DrawText("Neues Spiel [A]", middlex-180, middley+30, 16, BLACK);
+
     }
-
-
