@@ -16,7 +16,7 @@ int main(){
     //FPS setzen auf 30 Frames per Second
     SetTargetFPS(30);
 
-
+    
     InitAudioDevice();
     Sound loose = LoadSound("src/common/media/lose_sound.wav");
     Sound win = LoadSound("src/common/media/win_sound.wav");
@@ -67,12 +67,12 @@ int main(){
             //Prüfe ob Maus im Spielfeld ist
             if (mx > ltcx && mx < (ltcx+boardsizex) && my > ltcy && my < (ltcy + boardsizey)) {
                 m_on_board = 1;
-                std::cout<<"on board\n";
+                //std::cout<<"on board\n";
             }
             //Maus ist außerhalb:
             else {
                 m_on_board = 0;
-                std::cout<<"off board\n";
+                //std::cout<<"off board\n";
             }
 
             //aktuelles Feld bestimmen hab ich geändert auf skoord und in den unteren Anweisungen der ui ergänzt, approved
@@ -83,7 +83,7 @@ int main(){
                 if(m_on_board>0){
                     field.x = (mx-ltcx)/(boardsizex/fieldsx);
                     field.y = (my-ltcy)/(boardsizey/fieldsy);
-                    std::cout<<"("<<field.x<<"/"<<field.y<<")\n";
+                    //std::cout<<"("<<field.x<<"/"<<field.y<<")\n";
                 }
             
                 
