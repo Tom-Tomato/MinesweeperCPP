@@ -50,7 +50,7 @@ class cBoard{
     int toggleFlagCell(skoord p); //schaltet die Flagge an Pos. x,y um; gibt bei ungültiger Eingabe 1 zurück, bei gültiger 0 und bei keiner änderung 2
     int setOpenCell(skoord p); //öffnet die Zelle an Pos. x,y; gibt bei ungültiger Eingabe 1 zurück, bei gültiger 0 und bei keiner änderung 2
     void placeMine(skoord p); //plaziert Mine auf Zelle mit Pos. x,y 
-    void placeMineRnd(); //plaziert Mine auf Zelle mit zufälliger Pos. via Fisher-Yates Algorithmus
+    void placeMineRnd(skoord safe); //plaziert Mine auf Zelle mit zufälliger Pos. via Fisher-Yates Algorithmus
     void setSeed(int s);
 
 

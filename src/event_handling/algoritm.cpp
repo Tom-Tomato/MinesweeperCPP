@@ -95,7 +95,7 @@ void cGame::reveal(skoord p)                        //Feld aufdecken
     if (board.getCell(p).getState() != 0) {return;}         //ist bereits offen oder eine Flagge ist drauf
     if(status.ready)                                        //Minen werden nach erstem Klick erst verteilt
     {
-        board.placeMineRnd();
+        board.placeMineRnd(p);
         status.setPlaying();
     }
     if(board.getCell(p).getIsMine())                     //Mine wird aufgedeckt Spiel ist verloren
