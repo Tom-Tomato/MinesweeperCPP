@@ -24,22 +24,22 @@ class cStatus
     bool isOver() const
     {
         return(won||lost);
-    }
+    } 
 
 
-    void setReady()
+    void setReady()                   //Status ready wird gesetzt
     {
         set(true,false,false,false);
     }
-    void setPlaying()
+    void setPlaying()                 //Status Playing wird gesetzt
     {
         set(false,true,false,false);
     }
-    void setWon()
+    void setWon()                    //Status gewonnen wird gesetzt
     {
         set(false,false,true,false);
     }
-    void setLost()
+    void setLost()                   //Status verloren wird gesetzt
     {
         set(false,false,false,true);
     }

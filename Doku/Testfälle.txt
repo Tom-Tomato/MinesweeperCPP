@@ -1,0 +1,12 @@
+1.Spielstart alle Felder sind verdeckt
+2.Erstes Feld keine Mine
+3.Bei rechts Klick wird Flagge gesetzt
+3.1 Wenn Flagge gesetzt zählt Minenzähler nach unten
+3.2 Wenn alle Minen geflaggt Spiel gewonnen und alle Felder werden aufgedeckt
+3.3 Links Klick 
+4.Bei rechts KLick wird Flagge entfernt
+5 Bei links Klick wird Feld aufgedeckt
+6.Bei Feld mit Mine wird Spiel beendet
+7.Bei Feld mit Mine werden alle anderne Minen aufgedeckt
+8.Bei Feld mit Mine wird das getroffene Feld gehighlighted
+9.Wenn Feld keine Nachbarn erden alle umliegenden Felder aufgedeckt
