@@ -52,6 +52,7 @@
             "MIMode": "lldb"
           },
           "linux": {
+            "program": "${workspaceFolder}/${workspaceFolderBasename}",
             "miDebuggerPath": "/usr/bin/gdb"
           },
           "preLaunchTask": "build release",

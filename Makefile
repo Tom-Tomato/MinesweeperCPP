@@ -377,13 +377,17 @@ SRC = $(call rwildcard, *.c, *.h)
 
 #Eingefügt:
 
-# TARGET: full (Gesamtprogramm) oder Modulname (data, event_handling, ui)
+# TARGET: full (Gesamtprogramm) oder Modulname (data, board, event_handling, ui)
 TARGET ?= full
 
 ifeq ($(TARGET),full)
     OBJS = $(wildcard src/*.cpp src/*/*.cpp)
 else ifeq ($(TARGET),data)
     OBJS = $(wildcard tests/data/*.cpp src/data/*.cpp src/common/*.cpp)
+else ifeq ($(TARGET),board)
+    # Modultest Spielfeld (Feld.h/Feld.cpp), boardtest.cpp bindet "Feld.h" ohne Pfad ein
+    OBJS = $(wildcard tests/board/*.cpp src/data/*.cpp)
+    INCLUDE_PATHS += -Isrc/data
 else ifeq ($(TARGET),ui)
     # nur UI + common, ohne data
     OBJS = $(wildcard tests/ui/*.cpp src/ui/*.cpp src/common/*.cpp)

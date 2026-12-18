@@ -16,7 +16,7 @@ int main(){
     //FPS setzen auf 30 Frames per Second
     SetTargetFPS(30);
 
-
+    
     InitAudioDevice();
     Sound loose = LoadSound("src/common/media/lose_sound.wav");
     Sound win = LoadSound("src/common/media/win_sound.wav");
@@ -47,20 +47,19 @@ int main(){
     //UI vor dem ersten Move
     cGame game;
 
-  PlayMusicStream(bg);
+    //Musik Initialisieren
+    PlayMusicStream(bg);
+
+    //Variable dass Win/Loose Sound nur einmal abgespielt wird:
+    int dialog_end = 0;
+
     //Game Loop startet hier:
     while(WindowShouldClose() == false)             //checkt ob X oder [esc] gedrückt wird
         {
             //1. Event Handling
             
-            //Starte Musik:
-
-    UpdateMusicStream(bg);
-  
-            
-            
-
-
+            //Musik abspielen
+            UpdateMusicStream(bg);
 
             //Mauskoordinaten einholen
             mx = GetMouseX();
@@ -68,15 +67,15 @@ int main(){
             //Prüfe ob Maus im Spielfeld ist
             if (mx > ltcx && mx < (ltcx+boardsizex) && my > ltcy && my < (ltcy + boardsizey)) {
                 m_on_board = 1;
-                std::cout<<"on board\n";
+                //std::cout<<"on board\n";
             }
             //Maus ist außerhalb:
             else {
                 m_on_board = 0;
-                std::cout<<"off board\n";
+                //std::cout<<"off board\n";
             }
 
-            //aktuelles Feld bestimmen hab ich geändert auf skoord und in den unteren Anweisungen der ui ergänzt
+            //aktuelles Feld bestimmen hab ich geändert auf skoord und in den unteren Anweisungen der ui ergänzt, approved
             skoord field;
             field.x = 0;
             field.y = 0;
@@ -84,7 +83,7 @@ int main(){
                 if(m_on_board>0){
                     field.x = (mx-ltcx)/(boardsizex/fieldsx);
                     field.y = (my-ltcy)/(boardsizey/fieldsy);
-                    std::cout<<"("<<field.x<<"/"<<field.y<<")\n";
+                    //std::cout<<"("<<field.x<<"/"<<field.y<<")\n";
                 }
             
                 
@@ -98,12 +97,13 @@ int main(){
             if (m_on_board&&IsMouseButtonPressed(MOUSE_BUTTON_RIGHT))
             {
                 game.toogle_flag(field);
-                //PlaySound(win);
             }    
             //Startet neues Spiel
             if (IsKeyPressed(KEY_A))
             {
+                
                 game.newGame();
+                dialog_end = 0;
             }  
             
 
@@ -160,14 +160,15 @@ int main(){
 
             //Spielende anzeigen
             if(game.get_Status().won){
-                PlaySound(win);
+                if(dialog_end == 0) PlaySound(win);
+                dialog_end = 1;
                 ui_end_dialog(1);
                 
             };
 
             if(game.get_Status().lost){
-                
-                
+                if(dialog_end == 0) PlaySound(loose); 
+                dialog_end = 1;               
                 ui_end_dialog(0);
             }
 

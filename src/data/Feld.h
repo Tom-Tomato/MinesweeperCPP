@@ -33,11 +33,11 @@ class cBoard{
     int ysize = 0; //Größe des Spielfeldes in y Richtung (höhe)
     int xsize = 0; //Größe des Spielfeldes in x Richtung (breite)
     int numMines = 0; //Anzahl der Minen auf dem Feld
-    std::mt19937 gen;
+    std::mt19937 gen; //Zufallsgenerator für die Minenverteilung
     std::vector<std::vector<cCell>> grid; //Spielfeldmatrix
     cCell& getCellP(skoord p);  //gibt Referenz auf die Zelle an Pos. x,y zurück (privat)
     int cntNeighbourMines(skoord p) const; //gibt die Anzahl der Minen in Nachbarfelder zurück
-    void neighboursLoop();
+    void neighboursLoop(); // Berechnet für alle Zellen die Zahl der Nachbarminen
 
     public:
     int newGame(int width, int height, int nMinen); //leert das Feld und setzt die Spielfeldgröße und Minenzahl; gibt 1 bei Feldgrößenerror und 2 bei Minenanzahlerror
@@ -50,8 +50,8 @@ class cBoard{
     int toggleFlagCell(skoord p); //schaltet die Flagge an Pos. x,y um; gibt bei ungültiger Eingabe 1 zurück, bei gültiger 0 und bei keiner änderung 2
     int setOpenCell(skoord p); //öffnet die Zelle an Pos. x,y; gibt bei ungültiger Eingabe 1 zurück, bei gültiger 0 und bei keiner änderung 2
     void placeMine(skoord p); //plaziert Mine auf Zelle mit Pos. x,y 
-    void placeMineRnd(); //plaziert Mine auf Zelle mit zufälliger Pos. via Fisher-Yates Algorithmus
-    void setSeed(int s);
+    void placeMineRnd(skoord safe); //plaziert Mine auf Zelle mit zufälliger Pos. via Fisher-Yates Algorithmus
+    void setSeed(int s); //Setzt den Startwert des Zufallsgenerators
 
 
 };

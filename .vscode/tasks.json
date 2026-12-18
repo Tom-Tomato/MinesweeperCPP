@@ -16,6 +16,10 @@
                     "value": "data"
                 },
                 {
+                    "label": "Test: board",
+                    "value": "board"
+                },
+                {
                     "label": "Test: event_handling",
                     "value": "event_handling"
                 },
@@ -55,9 +59,8 @@
             },
             "linux": {
                 "args": [
-                    "DESTDIR=/home/linuxbrew/.linuxbrew",
-                    "RAYLIB_LIBTYPE=SHARED",
-                    "EXAMPLE_RUNTIME_PATH=/home/linuxbrew/.linuxbrew/lib",
+                    "PLATFORM=PLATFORM_DESKTOP",
+                    "RAYLIB_PATH=/usr/local",
                     "BUILD_MODE=DEBUG",
                     "PROJECT_NAME=${workspaceFolderBasename}",
                     "TARGET=${input:target}"
@@ -96,9 +99,8 @@
             },
             "linux": {
                 "args": [
-                    "DESTDIR=/home/linuxbrew/.linuxbrew",
-                    "RAYLIB_LIBTYPE=SHARED",
-                    "EXAMPLE_RUNTIME_PATH=/home/linuxbrew/.linuxbrew/lib",
+                    "PLATFORM=PLATFORM_DESKTOP",
+                    "RAYLIB_PATH=/usr/local",
                     "PROJECT_NAME=${workspaceFolderBasename}",
                     "TARGET=${input:target}"
                 ]

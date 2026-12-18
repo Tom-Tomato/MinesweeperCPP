@@ -115,12 +115,13 @@ int cBoard::cntNeighbourMines(skoord p) const{ //gibt die Anzahl der Minen in Na
     return cnt;
 }
 
-void cBoard::setSeed(int s){
+void cBoard::setSeed(int s){ //Setzt den Startwert des Zufallsgenerators
     gen.seed(s);
 }
 
-void cBoard::placeMine(skoord p){ //plaziert Mine auf Zelle mit Pos. x,y 
+void cBoard::placeMine(skoord p){ //plaziert Mine auf Zelle mit Pos. x,y (für Tests)
     getCellP(p).setMine();
+    neighboursLoop(); //Zahlen neu berechnen, damit sie zur gesetzten Mine passen
 }
 
 void cBoard::neighboursLoop(){
@@ -131,11 +132,12 @@ void cBoard::neighboursLoop(){
     }
 }
 
-void cBoard::placeMineRnd(){ //plaziert Mine auf Zelle mit zufälliger Pos. via Fisher-Yates Algorithmus
+void cBoard::placeMineRnd(skoord safe){ //plaziert numMines Minen zufällig via Fisher-Yates; Zelle an Pos. safe bleibt frei
     std::vector<int> vec;
     skoord pos;
-    for(int n = 0; n < ysize*xsize; n++){ //Vekor mit höhe*breite elementen aufsteigend gefüllt 
-        vec.push_back(n);
+    int safeIndex = safe.y*xsize + safe.x; //Index der freizuhaltenden Zelle (Umkehrung von Zeile/Spalte)
+    for(int n = 0; n < ysize*xsize; n++){ //Vektor mit allen Indizes außer dem der sicheren Zelle
+        if(n != safeIndex) vec.push_back(n);
     }
     for(int i = 0; i < numMines; i++){ //Mischen der ersten n Elemente von vec (Mienenanzahl) -> erste n Elemente sind Minen
         std::uniform_int_distribution<int> dist(i, size(vec)-1);
@@ -147,7 +149,7 @@ void cBoard::placeMineRnd(){ //plaziert Mine auf Zelle mit zufälliger Pos. via 
     for(int i = 0; i < numMines; i++){ //setzten der Minen auf die ersten, nun zufälligen, n Felder
         pos.y = vec[i]/xsize;
         pos.x = vec[i]%xsize;
-        placeMine(pos);
+        getCellP(pos).setMine(); //direkt setzen, damit nicht nach jeder Mine neu gezählt wird
     }
-    neighboursLoop(); //loop um die Zahlen der Zellen zu setzen 
+    neighboursLoop(); //loop um die Zahlen der Zellen zu setzen
 }
