@@ -115,7 +115,7 @@ int cBoard::cntNeighbourMines(skoord p) const{ //gibt die Anzahl der Minen in Na
     return cnt;
 }
 
-void cBoard::setSeed(int s){
+void cBoard::setSeed(int s){ //Setzt den Startwert des Zufallsgenerators
     gen.seed(s);
 }
 

@@ -16,6 +16,10 @@
                     "value": "data"
                 },
                 {
+                    "label": "Test: board",
+                    "value": "board"
+                },
+                {
                     "label": "Test: event_handling",
                     "value": "event_handling"
                 },
