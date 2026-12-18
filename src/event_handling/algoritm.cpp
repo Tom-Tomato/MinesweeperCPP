@@ -1,9 +1,6 @@
 #include <raylib.h>
 #include <iostream>
 #include <chrono>
-#include <algorithm>
-#include <queue>
-#include <cstdlib>
 #include <random>
 #include "class_game.h" 
 using namespace std;
@@ -20,7 +17,7 @@ cGame::cGame()
 }
 void cGame::newGame()                   //neues Spiel Feld wird geleert und alle Variablen initialisiert
 {
-   board.newGame(10, 10, 14);
+   board.newGame(10, 10, Mines);           //Spielfeld mit 10 Höhe und 10 Breite zudem werden 14 Minen verteilt
    status.setReady();
    openedCount=0;
    flagCount=0;
@@ -45,7 +42,7 @@ void cGame::OpenNeighbours(skoord p)        //Wenn keine anliegenden Minen breit
 void cGame::openAllMines()                                 //Öffnet bei Niederlage alle übrigen Minen
 {
     skoord p;
-    for (p.y = 0; p.y < board.getYsize(); p.y++)
+    for (p.y = 0; p.y < board.getYsize(); p.y++)           
     {
         for (p.x = 0; p.x < board.getXsize(); p.x++)
         {
@@ -81,11 +78,11 @@ void cGame::toogle_flag(skoord p)                      //Flagge setzen
     }
     if(board.toggleFlagCell(p)==0)
     {
-        if(board.getCell(p).getState()==2)
+        if(board.getCell(p).getState()==2)           //Wenn Feld ist nicht aufgedeckt
         {
-            flagCount++;
+            flagCount++;                             //Flaggenzähler raufzählen
         }
-        else flagCount--;
+        else flagCount--;                            //Wenn schon offen dann wird Flagge entfernt also Flaggenzähler wieder runter
     }
 }
 
@@ -93,7 +90,7 @@ void cGame::reveal(skoord p)                        //Feld aufdecken
 {
     if (status.isOver() || !board.inBounds(p)){return;}     //außerhalb oder Spiel vorbei
     if (board.getCell(p).getState() != 0) {return;}         //ist bereits offen oder eine Flagge ist drauf
-    if(status.ready)                                        //Minen werden nach erstem Klick erst verteilt
+    if(status.ready)                                        //Minen werden beim ersten Klick verteilt
     {
         board.placeMineRnd(p);
         status.setPlaying();
